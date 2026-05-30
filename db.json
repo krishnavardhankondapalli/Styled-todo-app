@@ -1,0 +1,15 @@
+{
+  "todos": [
+    {
+      "text": "go to gym",
+      "status": "Inactive",
+      "id": "LIpEjT9ox_4"
+    },
+    {
+      "text": "go to sleep",
+      "status": "Active",
+      "id": "KrQ9U7Ok_Uc"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

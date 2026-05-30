@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #274d7f, #8aa1b1);
+}
+
+/* Center App */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Main Container */
+.container {
+  width: 100%;
+  max-width: 750px;
+  background: whitesmoke;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: #1e3a8a;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: gray;
+}
+
+/* Form */
+.form-section {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.form-section input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+}
+
+.form-section input:focus {
+  border-color: #2563eb;
+}
+
+.form-section button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form-section button:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* Todo Section */
+.todo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Todo Card */
+.todo-card {
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+  transition: 0.3s;
+}
+
+.todo-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Todo Text */
+.todo-content h3 {
+  margin-bottom: 8px;
+  color: #111827;
+}
+
+/* Status */
+.active {
+  color: green;
+  font-weight: bold;
+}
+
+.inactive {
+  color: crimson;
+  font-weight: bold;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+.status-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: orange;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.status-btn:hover {
+  background: darkorange;
+}
+
+.edit-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: green;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-btn:hover {
+  background: darkgreen;
+}
+
+.delete-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: crimson;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: darkred;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  color: gray;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .form-section {
+    flex-direction: column;
+  }
+
+  .todo-card {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group button {
+    width: 100%;
+  }
+}
