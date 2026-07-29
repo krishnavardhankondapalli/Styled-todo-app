@@ -1,179 +1,110 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
-import axios from "axios";
 
-const App = () => {
-  const [task, setTask] = useState("");
+import API from "./services/api";
 
-  const [todos, setTodos] = useState([]);
+import Header from "./components/Header";
+import Dashboard from "./components/Dashboard";
+import SearchBar from "./components/SearchBar";
+import FilterBar from "./components/FilterBar";
+import TaskForm from "./components/TaskForm";
+import TaskList from "./components/TaskList";
 
-  const [editId, setEditId] = useState(null);
-
-  const API = "http://localhost:3000/todos";
-
-  // GET TODOS
-  const getTodos = async () => {
-    const res = await axios.get(API);
-
-    setTodos(res.data);
-  };
+function App() {
+  const [tasks, setTasks] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
-    getTodos();
+    fetchTasks();
   }, []);
 
-  // ADD TODO
-  const addTodo = async () => {
-    if (task.trim() === "") return;
+  const fetchTasks = async () => {
+    try {
+      const response = await API.get("/todos");
+      setTasks(response.data);
+    } catch (error) {
+      console.error("Error fetching tasks:", error);
+    }
+  };
 
-    const newTodo = {
-      text: task,
-      status: "Active",
+  const addTask = async (newTask) => {
+  try {
+    await API.post("/todos", newTask);
+    fetchTasks();
+  } catch (error) {
+    console.error("Error adding task:", error);
+  }
+};
+
+const deleteTask = async (id) => {
+  try {
+    await API.delete(`/todos/${id}`);
+    fetchTasks();
+  } catch (error) {
+    console.error("Error deleting task:", error);
+  }
+};
+
+const updateTask = async (updatedTask) => {
+  try {
+    await API.put(`/todos/${updatedTask.id}`, updatedTask);
+    fetchTasks();
+  } catch (error) {
+    console.error("Error updating task:", error);
+  }
+};
+
+const toggleStatus = async (task) => {
+  try {
+    const updatedTask = {
+      ...task,
+      status: task.status === "Pending" ? "Completed" : "Pending",
     };
 
-    await axios.post(API, newTodo);
+    await API.put(`/todos/${task.id}`, updatedTask);
+    fetchTasks();
+  } catch (error) {
+    console.error("Error updating status:", error);
+  }
+};
 
-    getTodos();
+const filteredTasks = tasks.filter((task) => {
+  const matchesSearch = task.title
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase());
 
-    setTask("");
-  };
+  const matchesFilter =
+    filter === "All" || task.status === filter;
 
-  // DELETE TODO
-  const deleteTodo = async (id) => {
-    await axios.delete(`${API}/${id}`);
+  return matchesSearch && matchesFilter;
+});
 
-    getTodos();
-  };
 
-  // TOGGLE STATUS
-  const toggleStatus = async (todo) => {
-    const updatedTodo = {
-      ...todo,
-      status:
-        todo.status === "Active"
-          ? "Inactive"
-          : "Active",
-    };
-
-    await axios.put(`${API}/${todo.id}`, updatedTodo);
-
-    getTodos();
-  };
-
-  // EDIT TODO
-  const editTodo = (todo) => {
-    setTask(todo.text);
-
-    setEditId(todo.id);
-  };
-
-  // UPDATE TODO
-  const updateTodo = async () => {
-    const updatedTodo = {
-      text: task,
-      status: "Active",
-    };
-
-    await axios.put(`${API}/${editId}`, updatedTodo);
-
-    getTodos();
-
-    setTask("");
-
-    setEditId(null);
-  };
 
   return (
     <div className="app">
       <div className="container">
-
-        {/* Header */}
-        <header className="header">
-          <h1>Styled Todo App</h1>
-          <p>Manage your daily tasks</p>
-        </header>
-
-        {/* Form */}
-        <section className="form-section">
-
-          <input
-            type="text"
-            placeholder="Enter task..."
-            value={task}
-            onChange={(e) => setTask(e.target.value)}
-          />
-
-          {editId ? (
-            <button onClick={updateTodo}>
-              Update
-            </button>
-          ) : (
-            <button onClick={addTodo}>
-              Add
-            </button>
-          )}
-
-        </section>
-
-        {/* Todo List */}
-        <section className="todo-section">
-
-          {todos.length === 0 ? (
-            <p className="empty">
-              No Tasks Added
-            </p>
-          ) : (
-            todos.map((todo) => (
-              <div className="todo-card" key={todo.id}>
-
-                <div className="todo-content">
-                  <h3>{todo.text}</h3>
-
-                  <p
-                    className={
-                      todo.status === "Active"
-                        ? "active"
-                        : "inactive"
-                    }
-                  >
-                    {todo.status}
-                  </p>
-                </div>
-
-                <div className="btn-group">
-
-                  <button
-                    className="status-btn"
-                    onClick={() => toggleStatus(todo)}
-                  >
-                    Toggle
-                  </button>
-
-                  <button
-                    className="edit-btn"
-                    onClick={() => editTodo(todo)}
-                  >
-                    Edit
-                  </button>
-
-                  <button
-                    className="delete-btn"
-                    onClick={() => deleteTodo(todo.id)}
-                  >
-                    Delete
-                  </button>
-
-                </div>
-
-              </div>
-            ))
-          )}
-
-        </section>
-
+        <Header />
+        <Dashboard tasks={tasks} />
+        <SearchBar
+  searchTerm={searchTerm}
+  setSearchTerm={setSearchTerm}
+/>
+        <FilterBar
+  filter={filter}
+  setFilter={setFilter}
+/>
+        <TaskForm addTask={addTask} />
+        <TaskList
+          tasks={filteredTasks}
+          deleteTask={deleteTask}
+          updateTask={updateTask}
+          toggleStatus={toggleStatus}
+        />
       </div>
     </div>
   );
-};
+}
 
 export default App;

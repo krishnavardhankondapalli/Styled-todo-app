@@ -1,14 +1,36 @@
 {
   "todos": [
     {
-      "text": "go to gym",
-      "status": "Inactive",
-      "id": "LIpEjT9ox_4"
+      "title": "food",
+      "description": "eat food",
+      "priority": "Medium",
+      "dueDate": "2026-07-31",
+      "status": "Completed",
+      "id": "KdybR0WANls"
     },
     {
-      "text": "go to sleep",
-      "status": "Active",
-      "id": "KrQ9U7Ok_Uc"
+      "title": "swim",
+      "description": "go to swim",
+      "priority": "Low",
+      "dueDate": "2026-07-31",
+      "status": "Completed",
+      "id": "BNpP1LuNPn4"
+    },
+    {
+      "title": "laptop",
+      "description": "buy a laptop",
+      "priority": "High",
+      "dueDate": "2026-08-08",
+      "status": "Completed",
+      "id": "mS2UV1YsUhY"
+    },
+    {
+      "title": "GYM",
+      "description": "go to gym",
+      "priority": "Medium",
+      "dueDate": "2026-07-30",
+      "status": "Completed",
+      "id": "XMrMZaNF2fU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
